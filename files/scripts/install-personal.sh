@@ -13,7 +13,7 @@ packages=(
 
 if [ ${#packages[@]} -gt 0 ]; then
     timing_note "packages: yay transaction" "count=${#packages[@]} ${packages[*]}"
-    time_step "packages: install AUR package set" sudo -u builder yay -S --noconfirm --needed "${packages[@]}"
+    time_step "packages: install AUR package set" sudo -u builder env PATH="/usr/local/bin:/usr/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl" yay -S --noconfirm --needed "${packages[@]}"
 fi
 
 echo "==> Relocating /opt to /usr/lib/opt for OSTree persistence..."
