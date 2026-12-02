@@ -1,0 +1,3 @@
+# Shadow cachyos-settings swappiness=150 with 60 while keeping zswap disabled
+ACTION=="change", KERNEL=="zram0", ATTR{initstate}=="1", SYSCTL{vm.swappiness}="60", \
+    RUN+="/bin/sh -c 'echo N > /sys/module/zswap/parameters/enabled'"

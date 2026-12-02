@@ -1,0 +1,3 @@
+# Auto-switch PPD on AC plug/unplug (non-blocking shell wrapper)
+SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}=="Mains", ATTR{online}=="1", RUN+="/usr/bin/sh -c '/usr/bin/powerprofilesctl set performance >/dev/null 2>&1 || true'"
+SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_TYPE}=="Mains", ATTR{online}=="0", RUN+="/usr/bin/sh -c '/usr/bin/powerprofilesctl set balanced >/dev/null 2>&1 || true'"

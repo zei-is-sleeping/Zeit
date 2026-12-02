@@ -1,2 +1,9 @@
-# NVMe SSD - Force firelzrd's ADIOS scheduler
-ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="adios"
+# Samsung PM9B1 NVMe - ADIOS low-latency interactive read profile
+ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/rotational}=="0", \
+    ATTR{queue/scheduler}="adios", \
+    ATTR{queue/rq_affinity}="2", \
+    ATTR{queue/iostats}="0", \
+    ATTR{queue/read_ahead_kb}="128", \
+    ATTR{queue/iosched/global_latency_window}="8000000", \
+    ATTR{queue/iosched/read_priority}="12", \
+    ATTR{queue/iosched/lat_target_read}="1000000"

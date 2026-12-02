@@ -1,0 +1,10 @@
+[Unit]
+Description=Pin latency-critical hardware IRQs to separate Intel P-cores
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/etc/zeit-irq-pin.sh
+
+[Install]
+WantedBy=multi-user.target

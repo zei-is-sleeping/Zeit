@@ -8,6 +8,7 @@ echo "==> Installing personal AUR packages..."
 packages=(
     sgdboop-bin
     luciole-git
+    vmtouch
 )
 
 if [ ${#packages[@]} -gt 0 ]; then

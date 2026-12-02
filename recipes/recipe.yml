@@ -38,7 +38,9 @@ modules:
       - nvidia_drm.modeset=1
       - nvidia_drm.fbdev=1
       - split_lock_detect=off
-      - i915.enable_guc=3
+      - ipv6.disable=1
+      - cpuidle.governor=teo
+      - nvme_core.default_ps_max_latency_us=0
 
   - type: script
     scripts:
@@ -165,6 +167,7 @@ modules:
         # === Networking ===
         - networkmanager
         - iwd
+        - unbound
         - bluez
         - bluez-utils
         - blueman
@@ -184,7 +187,7 @@ modules:
 
         # === Kernel & Power ===
         - cachyos-settings
-        - nohang
+        - rtkit
         - thermald
 
         # === Gaming ===
@@ -271,22 +274,31 @@ modules:
         - power-profiles-daemon 
         - sddm
         - NetworkManager
+        - iwd
         - fstrim.timer
+        - btrfs-balance.timer
         - smartd
         - bootc-fetch-apply-updates.timer
         - systemd-resolved
+        - unbound
+        - rtkit-daemon
         - keyd
         - thermald 
         - scx_loader
-        - nohang-desktop
         - upower
-        - warp-svc
+        - zeit-irq-pin
+        - zeit-ac-power-profile
       disabled:
         - systemd-networkd
+        - ananicy-cpp
+        - wpa_supplicant
+        - warp-svc
     user:
       enabled:
         - mpd
         - mpd-mpris
+      disabled:
+        - warp-taskbar
 
   - type: script
     scripts:
