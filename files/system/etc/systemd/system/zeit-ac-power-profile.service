@@ -8,4 +8,4 @@ Type=oneshot
 ExecStart=/usr/bin/sh -c 'if [ "$(cat /sys/class/power_supply/ADP1/online 2>/dev/null || echo 0)" = "1" ]; then /usr/bin/powerprofilesctl set performance; else /usr/bin/powerprofilesctl set balanced; fi'
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=graphical.target

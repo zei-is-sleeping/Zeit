@@ -274,7 +274,6 @@ modules:
         - power-profiles-daemon 
         - sddm
         - NetworkManager
-        - iwd
         - fstrim.timer
         - btrfs-balance.timer
         - smartd

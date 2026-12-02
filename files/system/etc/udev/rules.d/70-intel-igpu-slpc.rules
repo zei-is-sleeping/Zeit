@@ -1,4 +1,9 @@
-# Intel Raptor Lake-P i915: disable efficiency-freq clamp & hold 300 MHz RP1 idle floor
-ACTION=="add|change", SUBSYSTEM=="drm", KERNEL=="card[0-9]*", ATTRS{vendor}=="0x8086", ATTRS{device}=="0xa7a8", \
+# Intel Raptor Lake-P i915: colon-free symlink for Hyprland AQ_DRM_DEVICES + SLPC 300 MHz floor
+ACTION=="add|change", SUBSYSTEM=="drm", KERNEL=="card[0-9]", KERNELS=="0000:00:02.0", SUBSYSTEMS=="pci", \
+    SYMLINK+="dri/intel-igpu", \
     ATTR{gt/gt0/slpc_ignore_eff_freq}="1", \
     ATTR{gt_min_freq_mhz}="300"
+
+# NVIDIA RTX 3050 Mobile dGPU: colon-free symlink for Hyprland AQ_DRM_DEVICES secondary slot
+ACTION=="add|change", SUBSYSTEM=="drm", KERNEL=="card[0-9]", KERNELS=="0000:01:00.0", SUBSYSTEMS=="pci", \
+    SYMLINK+="dri/nvidia-dgpu"
