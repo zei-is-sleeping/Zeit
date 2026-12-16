@@ -2,7 +2,10 @@ name: zeit
 description: time flies, but this image makes every second count
 
 base-image: ghcr.io/bootcrew/arch-bootc
-image-version: latest 
+# TODO: switch back to `latest` once bootcrew/mono fixes PR #63 (commit a14701b)
+# where chunkah started stripping `org.opencontainers.image.version` from arch-bootc.
+# Check: skopeo inspect docker://ghcr.io/bootcrew/arch-bootc:latest | jq '.Labels["org.opencontainers.image.version"]'
+image-version: "20261211"
 
 modules:
   - type: files
@@ -61,7 +64,7 @@ modules:
         - xdg-utils
         - adw-gtk-theme
         - papirus-icon-theme
-        - cachyos-extra-v3/noctalia
+        - noctalia
 
         # === Lock Screen ===
         - sddm
