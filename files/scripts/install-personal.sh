@@ -9,6 +9,7 @@ packages=(
     sgdboop-bin
     luciole-git
     vmtouch
+    driftwm
 )
 
 if [ ${#packages[@]} -gt 0 ]; then

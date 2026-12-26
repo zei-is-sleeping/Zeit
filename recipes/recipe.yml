@@ -54,6 +54,11 @@ modules:
       packages:
         # === Desktop & WM ===
         - hyprland
+        - xwayland-satellite
+        - xdg-desktop-portal-wlr
+        - wlr-randr
+        - wlsunset
+        - fuzzel
         - cliphist
         - wl-clipboard
         - hyprsunset
