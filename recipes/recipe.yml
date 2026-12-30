@@ -214,6 +214,7 @@ modules:
         - celluloid
         - vesktop
         - obsidian
+        - krita
         - aria2
         - freedownloadmanager
         - gdu
